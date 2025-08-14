@@ -1,0 +1,14 @@
+﻿<!-- ReSharper disable once ObsoleteElementError -->
+<Application x:Class="FtPublisher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="System">
+	<Application.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.xaml" />
+			</ResourceDictionary.MergedDictionaries>
+			<AlternationConverter x:Key="StringConverter" />
+		</ResourceDictionary>
+	</Application.Resources>
+</Application>
