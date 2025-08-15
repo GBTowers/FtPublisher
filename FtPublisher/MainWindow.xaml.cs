@@ -21,4 +21,10 @@ internal partial class MainWindow : Window
 		InitializeComponent();
 		DataContext = viewModel;
 	}
+
+	private void CopyLine(object sender, MouseButtonEventArgs _)
+	{
+		if (sender is not TextBlock block) return;
+		Clipboard.SetText(block.Text);
+	}
 }

@@ -7,22 +7,43 @@
         xmlns:local="clr-namespace:FtPublisher"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=local:MainViewModel, IsDesignTimeCreatable=False}"
-        Title="MainWindow" Height="450" Width="800">
-	<StackPanel Orientation="Horizontal">
+        Title="MainWindow" MinHeight="450" MinWidth="800">
+	<Grid>
+
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto" />
+			<ColumnDefinition Width="Auto" />
+			<ColumnDefinition Width="*" />
+		</Grid.ColumnDefinitions>
 
 		<StackPanel Orientation="Vertical">
 
-			<StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
-				<TextBox Text="{Binding FilePath, Mode=TwoWay}" Width="200"/>
-				<Button Command="{Binding SelectFileCommand}">Select File</Button>
-			</StackPanel>
+			<DockPanel HorizontalAlignment="Stretch" LastChildFill="True">
+				<Label DockPanel.Dock="Top" Target="FilePathText">Project File Path</Label>
+				<Button DockPanel.Dock="Right" Command="{Binding SelectFileCommand}"
+				        Margin="2">
+					Select File
+				</Button>
+				<TextBox Text="{Binding FilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+				         d:Text="Hi"
+				         x:Name="FilePathText"
+				         Width="200" Margin="2" />
+			</DockPanel>
 
 			<Button Command="{Binding ExecuteShellCommand}" Content="Execute shell" />
 		</StackPanel>
 
-		<ScrollViewer HorizontalAlignment="Stretch">
-			<TextBlock Text="{Binding ShellOutput, FallbackValue=Shell output will be shown here }"
-			           TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
-		</ScrollViewer>
-	</StackPanel>
+		<Separator Grid.Column="1"
+		           Margin="4" />
+
+		<ListView Grid.Column="2"
+		          ItemsSource="{Binding ShellOutput}"
+		          HorizontalAlignment="Stretch">
+			<ListView.ItemTemplate>
+				<DataTemplate>
+					<TextBlock Text="{Binding Mode=OneWay}" MouseRightButtonDown="CopyLine"/>
+				</DataTemplate>
+			</ListView.ItemTemplate>
+		</ListView>
+	</Grid>
 </Window>

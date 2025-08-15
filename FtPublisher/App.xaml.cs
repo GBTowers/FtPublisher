@@ -1,6 +1,5 @@
 ﻿using System.Configuration;
 using System.Data;
-using System.Management.Automation;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Splat;
@@ -19,7 +18,7 @@ public partial class App : Application
 
 		SplatRegistrations.RegisterLazySingleton<MainViewModel>();
 		SplatRegistrations.RegisterLazySingleton<MainWindow>();
-		SplatRegistrations.RegisterLazySingleton<IExecutePowerShell, ExecutePowerShell>();
+		SplatRegistrations.RegisterLazySingleton<IPowerShellClient, PowerShellClient>();
 		SplatRegistrations.SetupIOC();
 
 		MainWindow mainWindow = Locator.Current.GetService<MainWindow>()
@@ -34,27 +33,7 @@ public class DependencyException : Exception
 	public DependencyException(string message) : base(message) {}
 }
 
-internal interface IExecutePowerShell
+internal interface IPowerShellClient
 {
-	string Greeting { get; }
-	Task<string> Execute(string filePath);
-}
-
-internal sealed class ExecutePowerShell : IExecutePowerShell
-{
-	/// <inheritdoc />
-	public string Greeting => "Hello!!!";
-
-	public async Task<string> Execute(string filePath)
-	{
-		using var shell = PowerShell.Create();
-
-		shell.AddCommand("dotnet").AddArgument("publish").AddArgument(filePath);
-
-		var outputList = new PSDataCollection<string>();
-
-		await shell.InvokeAsync<PSObject, string>(input: null, outputList);
-
-		return outputList.JoinString(Environment.NewLine);
-	}
+	IAsyncEnumerable<string?> DotnetBuild(string filePath);
 }
