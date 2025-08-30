@@ -1,6 +1,7 @@
 ﻿using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -22,9 +23,4 @@ internal partial class MainWindow : Window
 		DataContext = viewModel;
 	}
 
-	private void CopyLine(object sender, MouseButtonEventArgs _)
-	{
-		if (sender is not TextBlock block) return;
-		Clipboard.SetText(block.Text);
-	}
 }

@@ -9,11 +9,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <Folder Include="Directories\" />
-	</ItemGroup>
-
-	<ItemGroup>
 	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+	  <PackageReference Include="CoreMachine.Result" Version="2.0.0" />
 	  <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.8" />
 	  <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.5.2" />
 	  <PackageReference Include="Splat" Version="15.4.1" />

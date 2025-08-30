@@ -19,31 +19,52 @@
 		<StackPanel Orientation="Vertical">
 
 			<DockPanel HorizontalAlignment="Stretch" LastChildFill="True">
-				<Label DockPanel.Dock="Top" Target="FilePathText">Project File Path</Label>
-				<Button DockPanel.Dock="Right" Command="{Binding SelectFileCommand}"
+				<Label DockPanel.Dock="Top" Target="ProjectFileText">Project File Path</Label>
+				<Button DockPanel.Dock="Right" Command="{Binding SelectProjectFileCommand}"
 				        Margin="2">
 					Select File
 				</Button>
-				<TextBox Text="{Binding FilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-				         d:Text="Hi"
-				         x:Name="FilePathText"
+				<TextBox Text="{Binding ProjectPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+				         x:Name="ProjectFileText"
 				         Width="200" Margin="2" />
+
 			</DockPanel>
 
-			<Button Command="{Binding ExecuteShellCommand}" Content="Execute shell" />
+			<DockPanel HorizontalAlignment="Stretch" LastChildFill="True">
+				<Label DockPanel.Dock="Top" Target="ProfileText">Publish Profile</Label>
+
+				<Button DockPanel.Dock="Right" Command="{Binding SelectPublishProfileFileCommand}"
+				        Margin="2">
+					Select File
+				</Button>
+
+				<TextBox Text="{Binding PublishProfilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+				         x:Name="ProfileText"
+				         Width="200" Margin="2" />
+
+			</DockPanel>
+
+			<Button Command="{Binding BuildProjectCommand}" Content="Execute shell" />
 		</StackPanel>
 
-		<Separator Grid.Column="1"
-		           Margin="4" />
+		<GridSplitter Grid.Column="1" Width="4" />
 
 		<ListView Grid.Column="2"
 		          ItemsSource="{Binding ShellOutput}"
 		          HorizontalAlignment="Stretch">
 			<ListView.ItemTemplate>
 				<DataTemplate>
-					<TextBlock Text="{Binding Mode=OneWay}" MouseRightButtonDown="CopyLine"/>
+					<TextBox Background="Transparent"
+					         BorderThickness="0"
+					         Text="{Binding Mode=OneWay}"
+					         IsReadOnly="True"
+					         TextWrapping="Wrap" />
 				</DataTemplate>
 			</ListView.ItemTemplate>
+
+			<ListView.ItemContainerStyle>
+				<Style TargetType="{x:Type ListViewItem}" />
+			</ListView.ItemContainerStyle>
 		</ListView>
 	</Grid>
 </Window>

@@ -1,6 +1,7 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
+using FtPublisher.PowerShell;
 using Microsoft.Extensions.DependencyInjection;
 using Splat;
 
@@ -33,7 +34,3 @@ public class DependencyException : Exception
 	public DependencyException(string message) : base(message) {}
 }
 
-internal interface IPowerShellClient
-{
-	IAsyncEnumerable<string?> DotnetBuild(string filePath);
-}

@@ -1,13 +1,18 @@
 ﻿using System.Management.Automation;
 using System.Threading.Channels;
 
-namespace FtPublisher;
+namespace FtPublisher.PowerShell;
+
+internal interface IPowerShellClient
+{
+	IAsyncEnumerable<string?> DotnetBuild(string filePath);
+}
 
 internal sealed class PowerShellClient : IPowerShellClient
 {
 	public async IAsyncEnumerable<string?> DotnetBuild(string filePath)
 	{
-		using var shell = PowerShell.Create();
+		using var shell = System.Management.Automation.PowerShell.Create();
 
 		shell.AddCommand("dotnet").AddArgument("publish").AddArgument(filePath);
 
@@ -17,7 +22,7 @@ internal sealed class PowerShellClient : IPowerShellClient
 
 public static class PowerShellEx
 {
-	public static async IAsyncEnumerable<string?> StreamInvocation(this PowerShell shell)
+	public static async IAsyncEnumerable<string?> StreamInvocation(this System.Management.Automation.PowerShell shell)
 	{
 		var channel = Channel.CreateUnbounded<string?>(new UnboundedChannelOptions
 		{
@@ -48,7 +53,7 @@ public static class PowerShellEx
 
 			channel.Writer.Complete(args.InvocationStateInfo.Reason);
 
-			if (sender is not PowerShell ps) return;
+			if (sender is not System.Management.Automation.PowerShell ps) return;
 
 			ps.InvocationStateChanged -= ShellInvocationChanged;
 			outputList.DataAdded -= DataAdded;
